@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyu AI - Smart Course Selection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+        }
+        
+        .course-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #6366f1, #a855f7) border-box;
+            border: 2px solid transparent;
+        }
+
+        .animate-in {
+            animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Optional: Add scroll margin to account for fixed header */
+        section {
+            scroll-margin-top: 100px;
+        }
+        .image {
+            height: 40px;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-['Inter'] bg-gray-50">
+    
+    <!-- Enhanced Navigation -->
+<nav class="fixed w-full bg-white/90 backdrop-blur-lg shadow-sm z-50 border-b border-gray-100">
+    <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <img src="kyu badge.jpg" alt="Kyambogo University Badge" class="image"/>
+                <span class="text-xl font-bold text-gray-800">Kyu AI Course Recommender</span>
+            </div>
+            <div class="flex items-center space-x-8">
+                <!-- Desktop Menu Items (Hidden on Mobile) -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-600 hover:text-purple-600 transition-all font-medium">Features</a>
+                    <a href="#categories" class="text-gray-600 hover:text-purple-600 transition-all font-medium">Categories</a>
+                    <div class="relative group">
+                        <button class="text-gray-600 hover:text-purple-600 transition-all font-medium flex items-center">
+                            Resources <i class="fas fa-chevron-down ml-2 text-sm opacity-70"></i>
+                        </button>
+                        <div class="absolute hidden group-hover:block top-full mt-2 w-48 bg-white shadow-lg rounded-lg py-2">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-purple-50">Guides</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-purple-50">Blog</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat With AI Button (Always Visible) -->
+                <a href="#aiAssistant">
+                    <button class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-6 py-2.5 rounded-lg hover:opacity-90 transition-all font-medium shadow-sm">
+                        ChatAI
+                    </button>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <!-- Enhanced Hero Section -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-purple-50 to-blue-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 animate-in">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                        Be Guided By Kyu AI Course  <span class="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">Selector</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-2xl">
+                        Let Kyu AI help you discover the best university courses. Get personalized guidance, understand your strengths, and make smarter choices for your future.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://kyu.ac.ug/undergraduate-programmes/">
+                        <button class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-lg hover:opacity-90 transition-all font-medium shadow-lg flex items-center gap-2">
+                            <i class="fas fa-rocket"></i>
+                            Explore Courses
+                        </button></a>
+                        <button class="border border-purple-600 text-purple-600 px-8 py-4 rounded-lg hover:bg-purple-50 transition-all font-medium">
+                            Watch Demo
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center gap-4 text-gray-600">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <span>4.9/5 Student Rating</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 animate-in" style="animation-delay: 0.2s;">
+                    <div class="relative rounded-2xl gradient-border overflow-hidden p-1 bg-white">
+                        <img src="CTF.jpg" alt="CTF"
+                             class="rounded-xl w-full h-96 object-cover">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-6">
+                            <p class="text-white text-lg font-medium">"Kyu AI Course Recommender helped me discover courses I never knew existed!"</p>
+                            <p class="text-purple-200 text-sm mt-2">- Computer Science Student</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Features Grid -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-in">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Choose Kyu AI Course Recommender?</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Transform your academic journey with intelligent course selection</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card p-8 rounded-2xl hover:shadow-lg transition-all animate-in">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-lightbulb text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Personalized recommendations</h3>
+                    <p class="text-gray-600">Provides tailored Course recommendations based on your interest, academic and learning style</p>
+                    <a href="#" class="mt-4 inline-flex items-center text-purple-600 hover:text-purple-700 font-medium">
+                    </a>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover:shadow-lg transition-all animate-in">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-briefcase text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Career Guidance</h3>
+                    <p class="text-gray-600">Provides guidance and how Courses can align with your career goals and aspirations</p>
+                    <a href="#" class="mt-4 inline-flex items-center text-purple-600 hover:text-purple-700 font-medium">
+                    </a>
+                </div>
+                <div class="glass-card p-8 rounded-2xl hover:shadow-lg transition-all animate-in">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-4">Comparative Analysis</h3>
+                    <p class="text-gray-600">Helps to compare different courses and programs to make informed decisions about your academic path</p>
+                    <a href="#" class="mt-4 inline-flex items-center text-purple-600 hover:text-purple-700 font-medium">
+                    </a>
+                </div>
+                <!-- Add more feature cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Course Browser -->
+    <section id="categories" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Explore Course Categories</h2>
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button class="bg-purple-100 text-purple-600 px-5 py-2 rounded-full hover:bg-purple-200 transition-all">All Categories</button>
+                    <button class="bg-gray-100 text-gray-600 px-5 py-2 rounded-full hover:bg-gray-200 transition-all">STEM</button>
+                    <button class="bg-gray-100 text-gray-600 px-5 py-2 rounded-full hover:bg-gray-200 transition-all">Humanities</button>
+                    <button class="bg-gray-100 text-gray-600 px-5 py-2 rounded-full hover:bg-gray-200 transition-all">Business</button>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="course-card bg-white rounded-xl p-6 shadow-sm hover:shadow-md relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-b from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-laptop-code text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Computer Science</h3>
+                    <p class="text-gray-600 text-sm mb-4">5+ courses in programming, AI, and systems</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">4.8★</span>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl p-6 shadow-sm hover:shadow-md relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-b from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-cogs text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Engineering</h3>
+                    <p class="text-gray-600 text-sm mb-4">10+ courses in Architecture, Civil, and Automobile</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">5.1★</span>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl p-6 shadow-sm hover:shadow-md relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-b from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-graduation-cap text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Education</h3>
+                    <p class="text-gray-600 text-sm mb-4">15+ courses in physics, Math, and Chemistry</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">5.7★</span>
+                    </div>
+                </div>
+
+                <div class="course-card bg-white rounded-xl p-6 shadow-sm hover:shadow-md relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-b from-purple-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-2">Social Science</h3>
+                    <p class="text-gray-600 text-sm mb-4">7+ courses in Social Work, Developmental Studies, and Vocational Studies</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500">5.3★</span>
+                    </div>
+                </div>
+                <!-- Add more category cards -->
+            </div>
+        </div>
+    </section>
+
+   <!-- Enhanced AI Assistant Section -->
+<section class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <div id="aiAssistant" class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8 shadow-sm">
+            <div class="max-w-4xl mx-auto text-center">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Virtual Course Advisor</h3>
+                <p class="text-gray-600 mb-8">Get personalized recommendations through our AI-powered assistant</p>
+                
+                <!-- Responsive AI Iframe Container with Cover -->
+                <div class="bg-white rounded-xl shadow-inner gradient-border overflow-hidden relative">
+                    <div class="relative" style="height: 400px">
+                        <iframe 
+                            src="https://www.chatbase.co/chatbot-iframe/O1LC-acI2aXu-RFtcqbwy" 
+                            width="100%" 
+                            height="100%"
+                            frameborder="0"
+                            allowfullscreen
+                            title="AI Course Advisor"
+                            class="rounded-lg absolute inset-0"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                        ></iframe>
+                        
+                        <!-- Custom overlay for bottom section -->
+                        <div class="absolute bottom-0 left-0 right-0 h-[30px] bg-white z-10 
+                                  border-t border-gray-100 flex items-center justify-center px-4
+                                  shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+                            <div class="text-gray-700 text-sm">
+                                Powered by the Genius
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Enhanced How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-purple-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">Simple 3-Step Process</h2>
+                <p class="text-gray-600 max-w-xl mx-auto">Transform your academic planning in just a few clicks</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white mb-6 font-bold">1</div>
+                    <h3 class="text-xl font-semibold mb-4">Write Your Interests</h3>
+                    <p class="text-gray-600">Choose from various academic disciplines and career paths</p>
+                    <div class="mt-6">
+                        <a href="https://apply.kyu.ac.ug/">
+                            <button class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-lg hover:opacity-90 transition-all font-medium shadow-lg flex items-center gap-2">
+                                <i class="fas fa-rocket"></i>
+                                Explore Courses
+                            </button></a>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white mb-6 font-bold">2</div>
+                    <h3 class="text-xl font-semibold mb-4">Write Your Performance</h3>
+                    <p class="text-gray-600">Both Your A'Level and O'Level results</p>
+                    <div class="mt-6">
+                        <div class="flex items-center gap-3 text-gray-600 mb-3">
+                            <i class="fas fa-file-alt text-purple-600 text-2xl"></i>
+                            <span>Your Grades for each A'Level subject</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-medal text-purple-600 text-2xl"></i>
+                            <span>Number of Distinctions, Credits and Passes in your O'Level Subjects</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center text-white mb-6 font-bold">3</div>
+                    <h3 class="text-xl font-semibold mb-4">Sit Back, Relax</h3>
+                    <p class="text-gray-600">Read through the recommended courses and pick a course of your interest</p>
+                    <div class="mt-6">
+                        <a href="https://apply.kyu.ac.ug/">
+                            <button class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-lg hover:opacity-90 transition-all font-medium shadow-lg flex items-center gap-2">
+                                <i class="fas fa-pen text-white-100 text-1xl"></i>
+                                Register at Kyu
+                            </button></a>
+                    </div>
+                </div>
+                <!-- Add more steps -->
+            </div>
+
+            
+        </div>
+    </section>
+
+    <!-- Enhanced Feedback Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden">
+                <div class="bg-gradient-to-r from-purple-600 to-blue-600 p-8 text-center">
+                    <h2 class="text-2xl font-bold text-white mb-2">Share Your Experience</h2>
+                    <p class="text-purple-200">We value your feedback</p>
+                </div>
+                <form class="p-8 space-y-6">
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium">Full Name</label>
+                        <input type="text" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium">Email</label>
+                        <input type="email" class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2 font-medium">Message</label>
+                        <textarea class="w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent h-32"></textarea>
+                    </div>
+                    <button class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3.5 rounded-lg hover:opacity-90 transition-all font-medium shadow-sm">
+                        Submit Feedback
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-graduation-cap text-purple-400 text-2xl"></i>
+                        <span class="text-xl font-bold">Kyu AI Course Recommender</span>
+                    </div>
+                    <p class="text-gray-400">Empowering students through intelligent course selection</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold">Resources</h4>
+                    <a href="#" class="block text-gray-400 hover:text-white">Documentation</a>
+                    <a href="#" class="block text-gray-400 hover:text-white">Guides</a>
+                    <a href="#" class="block text-gray-400 hover:text-white">Blog</a>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold">Legal</h4>
+                    <a href="#" class="block text-gray-400 hover:text-white">Privacy Policy</a>
+                    <a href="#" class="block text-gray-400 hover:text-white">Terms of Service</a>
+                    <a href="#" class="block text-gray-400 hover:text-white">Cookie Policy</a>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-lg font-semibold">Contact</h4>
+                    <p class="text-gray-400">support@kyu.ac.ug</p>
+                    <p class="text-gray-400">+256 756950472</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>© 2025 Kyu AI Course Recommender. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
